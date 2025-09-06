@@ -1,0 +1,179 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --primary-blue: #0066FF;
+  --primary-blue-light: #4D94FF;
+  --primary-blue-dark: #0047B3;
+  --secondary-grey: #F0F4F8;
+  --dark-grey: #455A64;
+  --accent-blue: #00E5FF;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background-color: #FFFFFF;
+  color: #333;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+p {
+  line-height: 1.6;
+}
+
+.gradient-text {
+  background: linear-gradient(135deg, var(--primary-blue) 0%, var(--accent-blue) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  text-fill-color: transparent;
+  position: relative;
+  display: inline-block;
+}
+
+.gradient-text::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  background: inherit;
+  filter: blur(30px);
+  opacity: 0.3;
+  z-index: -1;
+}
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 1rem;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.05);
+  transition: all 0.3s ease;
+}
+
+.glass-card:hover {
+  box-shadow: 0 15px 45px rgba(0, 0, 0, 0.1);
+  transform: translateY(-5px);
+}
+
+.btn-primary {
+  @apply px-6 py-3 bg-primary-blue text-white rounded-full font-medium transition-all duration-300 flex items-center justify-center gap-2 hover:bg-primary-blue-dark hover:scale-105 hover:shadow-lg relative overflow-hidden;
+}
+
+.btn-secondary {
+  @apply px-6 py-3 bg-white text-primary-blue border border-primary-blue rounded-full font-medium transition-all duration-300 flex items-center justify-center gap-2 hover:bg-primary-blue/5 hover:scale-105;
+}
+
+.navbar-link {
+  @apply relative text-dark-grey font-medium transition-all duration-300 hover:text-primary-blue after:content-[''] after:absolute after:bottom-[-5px] after:left-0 after:w-0 after:h-[2px] after:bg-primary-blue after:transition-all after:duration-300 hover:after:w-full;
+}
+
+.active-link {
+  @apply text-primary-blue after:w-full;
+}
+
+.section-padding {
+  @apply py-16 md:py-24;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #F0F4F8;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #0066FF;
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #0047B3;
+}
+
+/* Animations */
+@keyframes float {
+  0% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+  100% {
+    transform: translateY(0px);
+  }
+}
+
+.floating {
+  animation: float 4s ease-in-out infinite;
+}
+
+.staggered-fade-in > * {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+.staggered-fade-in > *:nth-child(1) { transition-delay: 0.1s; }
+.staggered-fade-in > *:nth-child(2) { transition-delay: 0.2s; }
+.staggered-fade-in > *:nth-child(3) { transition-delay: 0.3s; }
+.staggered-fade-in > *:nth-child(4) { transition-delay: 0.4s; }
+.staggered-fade-in > *:nth-child(5) { transition-delay: 0.5s; }
+.staggered-fade-in > *:nth-child(6) { transition-delay: 0.6s; }
+
+.staggered-fade-in.in-view > * {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.hero-pattern {
+  background-image: 
+    radial-gradient(circle at 25% 35%, rgba(0, 102, 255, 0.1) 0%, transparent 25%),
+    radial-gradient(circle at 75% 65%, rgba(0, 229, 255, 0.1) 0%, transparent 25%);
+  position: relative;
+}
+.glasscard {
+  background-color: rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(10px);
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+/* For Safari which doesn't support backdrop-filter */
+@supports not (backdrop-filter: blur(10px)) {
+  .glasscard {
+    background-color: rgba(255, 255, 255, 0.8);
+  }
+}
+.hero-pattern::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: 
+    linear-gradient(45deg, rgba(0, 102, 255, 0.03) 0%, transparent 100%),
+    radial-gradient(circle at 50% 50%, rgba(0, 229, 255, 0.05) 0%, transparent 50%);
+  pointer-events: none;
+}
